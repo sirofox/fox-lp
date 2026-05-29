@@ -36,20 +36,36 @@
        案内役の黒狐（PC：右下に固定／スマホ：小さく表示）
        スクロール位置に応じて吹き出しの内容が変わる（script.jsで制御）
   ============================================================= -->
-  <div class="guide" id="guide" aria-hidden="true">
-    <div class="guide-bubble" id="guideBubble">まずは、このLPで何ができるか見ていこう</div>
-    <!-- スクロールについてくる2匹（軽い疑似3Dアニメーション） -->
-    <div class="guide-foxes" id="guideFoxes">
-      <img class="guide-fox guide-fox-white" src="assets/white-fox.png" alt="" />
-      <img class="guide-fox guide-fox-black" src="assets/black-fox.png" alt="案内役の黒狐" />
+  <!-- ============================================================
+       追従する3D風マスコット狐（案内役）
+       ・クリックで「無料相談」カードを表示
+       ・スクロールで走る／止まると待機／セクションで吹き出し案内
+       ・将来 assets/models/fox.glb に差し替え可（script.js の tryInit3DMascot）
+  ============================================================= -->
+  <div class="guide" id="guide">
+    <!-- クリックで出る無料相談カード（最初は hidden） -->
+    <div class="guide-card" id="guideCard" role="dialog" aria-label="無料相談" hidden>
+      <button class="guide-card-close" id="guideCardClose" type="button" aria-label="閉じる">×</button>
+      <p class="guide-card-text">無料相談はこちら。<br />まだ依頼するか決めてなくても大丈夫です。</p>
+      <!-- 公式LINEリンク：ここを書き換え -->
+      <a class="btn btn-line glow-btn guide-card-btn" href="https://lin.ee/8fEP5gDs" target="_blank" rel="noopener">公式LINEで相談する</a>
     </div>
+
+    <!-- セクション案内の吹き出し（自動で軽く出る／data-guide から文言取得） -->
+    <div class="guide-bubble" id="guideBubble" aria-hidden="true">SNSだけで終わらせないよ</div>
+
+    <!-- マスコット本体（クリック可能）。中の <img> を将来 GLB の <canvas> に差し替え可 -->
+    <button class="guide-foxes" id="guideFoxes" type="button" aria-label="案内役の狐。クリックで無料相談">
+      <span class="mascot-shadow" aria-hidden="true"></span>
+      <img class="guide-fox guide-fox-black" src="assets/black-fox.png" alt="案内役の黒狐" />
+    </button>
   </div>
 
 
   <!-- ============================================================
        1. ファーストビュー
   ============================================================= -->
-  <header class="hero" id="hero" data-guide="まずは、このLPで何ができるか見ていこう">
+  <header class="hero" id="hero" data-guide="SNSだけで終わらせないよ">
     <div class="hero-inner reveal">
 
       <div class="hero-foxes">
@@ -92,7 +108,7 @@
     <!-- ============================================================
          2. 悩みパート
     ============================================================= -->
-    <section class="section" id="problem" data-guide="リンクを置くだけで、止まっていないかな？">
+    <section class="section" id="problem" data-guide="リンクだけだと、もったいないよ">
       <div class="container reveal">
         <h2 class="section-title">リンクを置くだけで<br class="sp-only" />終わっていませんか？</h2>
 
@@ -121,7 +137,7 @@
     <!-- ============================================================
          3. 解決パート
     ============================================================= -->
-    <section class="section" id="solution" data-guide="自己紹介と導線を、1ページにまとめる">
+    <section class="section" id="solution" data-guide="何をしてる人か、1ページで伝えよう">
       <div class="container reveal">
         <h2 class="section-title">自己紹介・note・サービス・相談導線を<br class="sp-only" />1ページにまとめる</h2>
 
@@ -140,7 +156,7 @@
     <!-- ============================================================
          4. note紹介パート
     ============================================================= -->
-    <section class="section section-note" id="note" data-guide="深い話や具体的な設計はnoteにまとめている">
+    <section class="section section-note" id="note" data-guide="読んでほしい記事もまとめられるよ">
       <div class="container reveal">
         <h2 class="section-title">黒狐の<span class="gold">note</span></h2>
         <p class="section-lead">
@@ -174,7 +190,7 @@
     <!-- ============================================================
          5. 制作サービス紹介パート
     ============================================================= -->
-    <section class="section" id="service" data-guide="同じようなLPは制作相談できる">
+    <section class="section" id="service" data-guide="活動内容を整理すると伝わりやすい">
       <div class="container reveal">
         <h2 class="section-title">このようなLPを<br class="sp-only" />制作できます</h2>
 
@@ -205,7 +221,7 @@
     <!-- ============================================================
          6. 向いている人
     ============================================================= -->
-    <section class="section" id="for" data-guide="こんな人に向いているよ">
+    <section class="section" id="for" data-guide="こんな人に向いてるよ">
       <div class="container reveal">
         <h2 class="section-title">こんな人に<br class="sp-only" />向いています</h2>
 
@@ -229,7 +245,7 @@
          7. 料金パート
          ※価格はここを書き換えれば変更できます
     ============================================================= -->
-    <section class="section section-price" id="price" data-guide="料金はここ。まずは相談からで大丈夫">
+    <section class="section section-price" id="price" data-guide="相談したい人はここから">
       <div class="container reveal">
         <h2 class="section-title">制作料金</h2>
 
@@ -269,7 +285,7 @@
     <!-- ============================================================
          8. よくある質問
     ============================================================= -->
-    <section class="section" id="faq" data-guide="よくある質問はここ">
+    <section class="section" id="faq" data-guide="気になること、聞いてね">
       <div class="container reveal">
         <h2 class="section-title">よくある質問</h2>
 
@@ -298,7 +314,7 @@
     <!-- ============================================================
          9. 最後のCTA
     ============================================================= -->
-    <section class="section section-final" id="final" data-guide="気になったら、まずは公式LINEから相談できる">
+    <section class="section section-final" id="final" data-guide="迷ったら、まず相談で大丈夫">
       <div class="container reveal">
         <h2 class="section-title final-title">
           リンクだけで終わらせない。<br />
