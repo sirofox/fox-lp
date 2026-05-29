@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== SEO（タイトル・説明文。ここを書き換えれば検索表示が変わる） ===== -->
+  <title>会話型アニメーション自己紹介LP｜SNSで終わらせない導線設計</title>
+  <meta name="description" content="白狐と黒狐が案内する、自己紹介・note・サービス・公式LINE導線を1ページにまとめたアニメーションLPサンプルです。" />
+
+  <!-- ===== OGP（SNSでシェアされた時の表示。URL・画像は公開後に書き換え） ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="会話型アニメーション自己紹介LP｜SNSで終わらせない導線設計" />
+  <meta property="og:description" content="白狐と黒狐が案内する、自己紹介・note・サービス・公式LINE導線を1ページにまとめたアニメーションLPサンプルです。" />
+  <!-- ↓ 公開後のURLに書き換え -->
+  <meta property="og:url" content="https://example.netlify.app/" />
+  <!-- ↓ OGP画像（1200x630推奨）を assets に置いて差し替え。なければ黒狐画像でも可 -->
+  <meta property="og:image" content="assets/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="会話型アニメーション自己紹介LP｜SNSで終わらせない導線設計" />
+  <meta name="twitter:description" content="白狐と黒狐が案内する、1ページ完結のアニメーションLPサンプルです。" />
+  <meta name="twitter:image" content="assets/ogp.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 背景の淡い光・グラデーション -->
+  <div class="bg-glow" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+    <span class="glow glow-3"></span>
+  </div>
+
+  <!-- ============================================================
+       案内役の黒狐（PC：右下に固定／スマホ：小さく表示）
+       スクロール位置に応じて吹き出しの内容が変わる（script.jsで制御）
+  ============================================================= -->
+  <div class="guide" id="guide" aria-hidden="true">
+    <div class="guide-bubble" id="guideBubble">まずは、このLPで何ができるか見ていこう</div>
+    <!-- スクロールについてくる2匹（軽い疑似3Dアニメーション） -->
+    <div class="guide-foxes" id="guideFoxes">
+      <img class="guide-fox guide-fox-white" src="assets/white-fox.png" alt="" />
+      <img class="guide-fox guide-fox-black" src="assets/black-fox.png" alt="案内役の黒狐" />
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       1. ファーストビュー
+  ============================================================= -->
+  <header class="hero" id="hero" data-guide="まずは、このLPで何ができるか見ていこう">
+    <div class="hero-inner reveal">
+
+      <div class="hero-foxes">
+        <figure class="fox fox-white float-slow">
+          <img src="assets/white-fox.png" alt="白狐（相談者役）" />
+          <figcaption class="bubble bubble-left b-delay-1">リンクだけだと、何をしてる人か伝わりにくい…</figcaption>
+        </figure>
+
+        <figure class="fox fox-black float-slow float-delay">
+          <img src="assets/black-fox.png" alt="黒狐（案内役）" />
+          <figcaption class="bubble bubble-right b-delay-2">だから、自己紹介と導線を1ページにまとめる</figcaption>
+        </figure>
+      </div>
+
+      <h1 class="hero-title">
+        SNSで終わらせない。<br />
+        <span class="gold">自己紹介がそのまま宣伝になるLP。</span>
+      </h1>
+
+      <p class="hero-sub">
+        白狐と黒狐が案内する、会話型アニメーションLP。<br />
+        あなたの活動・note・サービス・相談導線を1ページにまとめます。
+      </p>
+
+      <!-- CTA（リンクは下の3つ。LINE/noteはここを書き換え） -->
+      <div class="cta-row">
+        <a class="btn btn-line glow-btn" href="https://lin.ee/8fEP5gDs" target="_blank" rel="noopener">公式LINEで相談する</a>
+        <a class="btn btn-ghost" href="https://note.com/bunkitune" target="_blank" rel="noopener">noteを見る</a>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         2. 悩みパート
+    ============================================================= -->
+    <section class="section" id="problem" data-guide="リンクを置くだけで、止まっていないかな？">
+      <div class="container reveal">
+        <h2 class="section-title">リンクを置くだけで<br class="sp-only" />終わっていませんか？</h2>
+
+        <ul class="problem-list">
+          <li>SNSから来ても、何者か伝わらない</li>
+          <li>noteやサービスへの導線が弱い</li>
+          <li>公式LINEに流れない</li>
+          <li>相談したいと思っても、入口が分かりにくい</li>
+          <li>投稿は見られても、仕事や収益につながらない</li>
+        </ul>
+
+        <div class="talk">
+          <div class="talk-item talk-left">
+            <img src="assets/white-fox.png" alt="白狐" />
+            <p class="bubble bubble-left">投稿は見られてるのに、相談や購入につながらない…</p>
+          </div>
+          <div class="talk-item talk-right">
+            <p class="bubble bubble-right">それは導線が見えていないだけかもしれない</p>
+            <img src="assets/black-fox.png" alt="黒狐" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         3. 解決パート
+    ============================================================= -->
+    <section class="section" id="solution" data-guide="自己紹介と導線を、1ページにまとめる">
+      <div class="container reveal">
+        <h2 class="section-title">自己紹介・note・サービス・相談導線を<br class="sp-only" />1ページにまとめる</h2>
+
+        <div class="card-grid">
+          <div class="card"><span class="card-ico">①</span>何者かが伝わる</div>
+          <div class="card"><span class="card-ico">②</span>noteへ誘導できる</div>
+          <div class="card"><span class="card-ico">③</span>サービス内容を見せられる</div>
+          <div class="card"><span class="card-ico">④</span>公式LINEに流せる</div>
+          <div class="card"><span class="card-ico">⑤</span>SNSプロフから自然に案内できる</div>
+          <div class="card"><span class="card-ico">⑥</span>サンプルとして見せられる</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         4. note紹介パート
+    ============================================================= -->
+    <section class="section section-note" id="note" data-guide="深い話や具体的な設計はnoteにまとめている">
+      <div class="container reveal">
+        <h2 class="section-title">黒狐の<span class="gold">note</span></h2>
+        <p class="section-lead">
+          noteでは、SNSでは書ききれない発信・導線設計・選ばれる距離感・対人心理・note収益化について発信しています。
+        </p>
+
+        <div class="tag-list">
+          <span class="tag">無料記事</span>
+          <span class="tag">有料記事</span>
+          <span class="tag">メンバーシップ</span>
+          <span class="tag">note収益化スタートセット</span>
+          <span class="tag">発信導線の考え方</span>
+          <span class="tag">選ばれる人の距離感</span>
+        </div>
+
+        <div class="talk">
+          <div class="talk-item talk-right">
+            <p class="bubble bubble-right">深い話や具体的な設計はnoteにまとめている</p>
+            <img src="assets/black-fox.png" alt="黒狐" />
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <!-- noteリンク：ここを書き換え -->
+          <a class="btn btn-note" href="https://note.com/bunkitune" target="_blank" rel="noopener">noteを見る</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         5. 制作サービス紹介パート
+    ============================================================= -->
+    <section class="section" id="service" data-guide="同じようなLPは制作相談できる">
+      <div class="container reveal">
+        <h2 class="section-title">このようなLPを<br class="sp-only" />制作できます</h2>
+
+        <p class="sample-note">
+          <strong>このページ自体が制作サンプルです。</strong><br />
+          あなたの活動内容・サービス・公式LINE導線に合わせて、<br class="pc-only" />
+          同じような会話型アニメーションLPを制作できます。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">アニメーション付き1ページLP</div>
+          <div class="card">スマホ対応</div>
+          <div class="card">自己紹介セクション</div>
+          <div class="card">note・SNSリンク設置</div>
+          <div class="card">サービス紹介</div>
+          <div class="card">公式LINE導線</div>
+          <div class="card">会話型キャラクター演出</div>
+          <div class="card">サンプルLPとして活用可能</div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-line glow-btn" href="https://lin.ee/8fEP5gDs" target="_blank" rel="noopener">自分用のLPを相談する</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         6. 向いている人
+    ============================================================= -->
+    <section class="section" id="for" data-guide="こんな人に向いているよ">
+      <div class="container reveal">
+        <h2 class="section-title">こんな人に<br class="sp-only" />向いています</h2>
+
+        <ul class="chip-list">
+          <li>SNS発信者</li>
+          <li>note販売者</li>
+          <li>個人事業主</li>
+          <li>占い師</li>
+          <li>美容師</li>
+          <li>セラピスト</li>
+          <li>相談業</li>
+          <li>副業アカウント</li>
+          <li>公式LINEへ誘導したい人</li>
+          <li>普通のリンク集では弱いと感じている人</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         7. 料金パート
+         ※価格はここを書き換えれば変更できます
+    ============================================================= -->
+    <section class="section section-price" id="price" data-guide="料金はここ。まずは相談からで大丈夫">
+      <div class="container reveal">
+        <h2 class="section-title">制作料金</h2>
+
+        <div class="price-grid price-grid-3">
+          <div class="price-card price-monitor">
+            <span class="price-badge">モニター</span>
+            <p class="price-label">モニター価格</p>
+            <p class="price-amount"><span class="gold">¥20,000</span><small>〜</small></p>
+            <p class="price-desc">サンプル掲載にご協力いただける方向けの特別価格</p>
+          </div>
+
+          <div class="price-card">
+            <p class="price-label">通常価格</p>
+            <p class="price-amount">¥39,800<small>〜</small></p>
+            <p class="price-desc">アニメーション・構成をフルカスタムで制作</p>
+          </div>
+
+          <div class="price-card">
+            <p class="price-label">月額管理</p>
+            <p class="price-amount">¥5,000<small>〜</small></p>
+            <p class="price-desc">公開後の修正・更新・運用サポート（任意）</p>
+          </div>
+        </div>
+
+        <p class="price-attention">
+          ※ 内容・ボリューム・アニメーション量により変動します。<br />
+          まずは公式LINEから相談してください。
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-line glow-btn" href="https://lin.ee/8fEP5gDs" target="_blank" rel="noopener">公式LINEで相談する</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         8. よくある質問
+    ============================================================= -->
+    <section class="section" id="faq" data-guide="よくある質問はここ">
+      <div class="container reveal">
+        <h2 class="section-title">よくある質問</h2>
+
+        <div class="faq-list">
+          <details class="faq">
+            <summary>画像がなくても作れますか？</summary>
+            <p>相談内容に合わせて、代替案やシンプルな構成を提案できます。</p>
+          </details>
+          <details class="faq">
+            <summary>noteや公式LINEがまだなくても大丈夫ですか？</summary>
+            <p>SNSリンクや問い合わせ導線だけでも制作できます。必要に応じて導線設計も相談できます。</p>
+          </details>
+          <details class="faq">
+            <summary>スマホでも見やすいですか？</summary>
+            <p>スマホ表示を前提に制作します。</p>
+          </details>
+          <details class="faq">
+            <summary>この白狐・黒狐みたいにキャラを使えますか？</summary>
+            <p>自分のアイコン・キャラクター・世界観に合わせて調整できます。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         9. 最後のCTA
+    ============================================================= -->
+    <section class="section section-final" id="final" data-guide="気になったら、まずは公式LINEから相談できる">
+      <div class="container reveal">
+        <h2 class="section-title final-title">
+          リンクだけで終わらせない。<br />
+          <span class="gold">見られる自己紹介LPを作りませんか？</span>
+        </h2>
+
+        <p class="section-lead">
+          SNSから来た人に、あなたの活動・note・サービス・相談先が一目で伝わるように。<br />
+          このページのような会話型アニメーションLPを制作できます。
+        </p>
+
+        <div class="talk talk-final">
+          <div class="talk-item talk-right">
+            <p class="bubble bubble-right">気になったら、まずは公式LINEから相談できる</p>
+            <img src="assets/black-fox.png" alt="黒狐" />
+          </div>
+          <div class="talk-item talk-left">
+            <img src="assets/white-fox.png" alt="白狐" />
+            <p class="bubble bubble-left">このページみたいなLP、自分用にも作れるんだね</p>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-line glow-btn" href="https://lin.ee/8fEP5gDs" target="_blank" rel="noopener">自分用のLPを相談する</a>
+          <a class="btn btn-ghost" href="https://note.com/bunkitune" target="_blank" rel="noopener">noteを見る</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="footer">
+    <p class="footer-sample">このページ自体が制作サンプルです。</p>
+    <p class="footer-links">
+      <a href="https://lin.ee/8fEP5gDs" target="_blank" rel="noopener">公式LINE</a>
+      <span>/</span>
+      <a href="https://note.com/bunkitune" target="_blank" rel="noopener">note</a>
+    </p>
+    <p class="footer-copy">© 便利屋の狐｜HP/LP制作</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
